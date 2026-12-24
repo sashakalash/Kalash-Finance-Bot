@@ -33,7 +33,7 @@ export function TransactionForm({
     date: transaction?.date ?? new Date().toISOString().split('T')[0],
     description: transaction?.description ?? '',
     category_id: transaction?.category_id ?? '',
-    currency: transaction?.currency ?? 'GEL',
+    currency: transaction?.currency ?? 'ARS',
   });
 
   function set<K extends keyof typeof form>(field: K, value: (typeof form)[K]): void {

@@ -12,7 +12,7 @@ export interface SpendingByCategoryChartProps {
 
 export function SpendingByCategoryChart({
   data,
-  currency = 'GEL',
+  currency = 'ARS',
 }: SpendingByCategoryChartProps): React.ReactElement {
   if (data.length === 0) {
     return (

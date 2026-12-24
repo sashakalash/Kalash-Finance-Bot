@@ -21,7 +21,7 @@ export interface MonthlyTrendsChartProps {
 
 export function MonthlyTrendsChart({
   data,
-  currency = 'GEL',
+  currency = 'ARS',
 }: MonthlyTrendsChartProps): React.ReactElement {
   if (data.length === 0) {
     return (

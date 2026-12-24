@@ -398,13 +398,13 @@ export async function handleUpdate(
     const categoryName = botState.category_name ?? null;
     const date = new Date().toISOString().split('T')[0];
 
-    const hash = await hashTransaction(householdId, date, amount, 'GEL', description);
+    const hash = await hashTransaction(householdId, date, amount, 'ARS', description);
 
     const { error } = await supabase.from('transactions').insert({
       household_id: householdId,
       user_id: userId,
       amount,
-      currency: 'GEL',
+      currency: 'ARS',
       type,
       date,
       description,
@@ -433,7 +433,7 @@ export async function handleUpdate(
     await sendMessage(
       token,
       chatId,
-      `${icon} <b>${amount} GEL</b> — ${description}${catLabel}\n\nUse /new for another entry.`,
+      `${icon} <b>${amount} ARS</b> — ${description}${catLabel}\n\nUse /new for another entry.`,
     );
     return;
   }

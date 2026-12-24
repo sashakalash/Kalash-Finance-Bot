@@ -11,7 +11,7 @@ export interface ReceiptData {
 const SYSTEM_PROMPT = `You are a receipt parser. Extract transaction data from the receipt image.
 Return ONLY a JSON object with these fields:
 - amount: number (required, always positive)
-- currency: string (3-letter ISO code, e.g. "GEL", "USD". Default to "GEL" if unclear)
+- currency: string (3-letter ISO code, e.g. "ARS", "USD". Default to "ARS" if unclear)
 - date: string or null (YYYY-MM-DD format, null if not visible)
 - merchant: string or null (store/restaurant name, null if not visible)
 - category: string or null (one of: "Food & Dining", "Health", "Shopping", "Transport", "Entertainment", "Utilities", or null)
@@ -60,7 +60,7 @@ export async function parseReceipt(
 
     return {
       amount: parsed.amount,
-      currency: typeof parsed.currency === 'string' ? parsed.currency.toUpperCase() : 'GEL',
+      currency: typeof parsed.currency === 'string' ? parsed.currency.toUpperCase() : 'ARS',
       date:
         typeof parsed.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.date)
           ? parsed.date

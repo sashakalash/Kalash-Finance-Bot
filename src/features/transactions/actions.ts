@@ -24,7 +24,7 @@ export async function createTransaction(input: CreateTransactionInput): Promise<
 
   const hash = await generateHash(householdId, {
     amount: data.amount,
-    currency: data.currency ?? 'GEL',
+    currency: data.currency ?? 'ARS',
     type: data.type,
     date: data.date,
     description: data.description ?? '',

@@ -35,7 +35,7 @@ function parseDetails(details: string): {
   date: string | null;
   suggestedCategory: string | null;
 } {
-  // Card payment: "Payment - Amount: GEL21.34; Merchant: UNIVERSAMI, Batumi, ...; MCC:5411; Date: 31/12/2025 14:32"
+  // Card payment: "Payment - Amount: ARS21.34; Merchant: UNIVERSAMI, Batumi, ...; MCC:5411; Date: 31/12/2025 14:32"
   const cardPayment = details.match(
     /^Payment - Amount[^;]+;\s*Merchant:\s*([^;]+);.*?MCC:(\d+).*?Date:\s*([\d/]+ [\d:]+)/,
   );
@@ -50,7 +50,7 @@ function parseDetails(details: string): {
     };
   }
 
-  // Utility payment: "Payment - Amount GEL28.30; Payment, 05/01/2026, payment service, SILKNET-By account..."
+  // Utility payment: "Payment - Amount ARS28.30; Payment, 05/01/2026, payment service, SILKNET-By account..."
   const utilityPayment = details.match(/payment service,\s*([^,\-;]+)/i);
   if (utilityPayment) {
     return {
@@ -60,7 +60,7 @@ function parseDetails(details: string): {
     };
   }
 
-  // Outgoing transfer: "Outgoing Transfer - Amount: GEL39.00; Beneficiary: shps emotsia; ..."
+  // Outgoing transfer: "Outgoing Transfer - Amount: ARS39.00; Beneficiary: shps emotsia; ..."
   const outgoing = details.match(/Outgoing Transfer.*?Beneficiary:\s*([^;]+)/i);
   if (outgoing) {
     return {
@@ -70,7 +70,7 @@ function parseDetails(details: string): {
     };
   }
 
-  // Incoming transfer: "Incoming Transfer - Amount: GEL1,000.00; Sender: maltseva aleksandra; ..."
+  // Incoming transfer: "Incoming Transfer - Amount: ARS1,000.00; Sender: maltseva aleksandra; ..."
   const incoming = details.match(/Incoming Transfer.*?Sender:\s*([^;]+)/i);
   if (incoming) {
     return {
@@ -80,7 +80,7 @@ function parseDetails(details: string): {
     };
   }
 
-  // Refund/Income (Georgian text): "Income - Amount GEL3.94; tankhis dabruneba ...; obiekti:Temu; ..."
+  // Refund/Income (Georgian text): "Income - Amount ARS3.94; tankhis dabruneba ...; obiekti:Temu; ..."
   const refund = details.match(/obiekti:([^;]+)/i);
   if (refund) {
     return {
@@ -95,7 +95,7 @@ function parseDetails(details: string): {
     return { description: 'Currency Conversion', date: null, suggestedCategory: 'Fees' };
   }
 
-  // ATM withdrawal: "Withdrawal - Amount: GEL100.00; ATM: Bank Of Georgia, Batumi, ..."
+  // ATM withdrawal: "Withdrawal - Amount: ARS100.00; ATM: Bank Of Georgia, Batumi, ..."
   const withdrawal = details.match(/^Withdrawal.*?ATM:\s*([^,]+)/i);
   if (withdrawal) {
     return {
@@ -128,11 +128,11 @@ export const gelAdapter: BankAdapter = {
   fileExtension: 'xlsx',
 
   detect: (headers) =>
-    headers.includes('Date') && headers.includes('Details') && headers.includes('GEL'),
+    headers.includes('Date') && headers.includes('Details') && headers.includes('ARS'),
 
   mapRow: (row): RawTransaction | null => {
     const details = String(row.Details ?? '').trim();
-    const rawGel = row.GEL;
+    const rawGel = row.ARS;
 
     // Skip balance summary rows and rows without transaction details
     const detailsLower = details.toLowerCase();
@@ -156,7 +156,7 @@ export const gelAdapter: BankAdapter = {
 
     return {
       amount: Math.abs(amount),
-      currency: 'GEL',
+      currency: 'ARS',
       type: amount < 0 ? 'expense' : 'income',
       date: date ?? rowDate,
       description,

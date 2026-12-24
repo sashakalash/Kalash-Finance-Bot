@@ -6,7 +6,7 @@ export const BankFormatSchema = z.enum(['bog', 'custom']);
 
 export const CreateTransactionSchema = z.object({
   amount: z.number().positive('Amount must be positive'),
-  currency: z.string().length(3).default('GEL'),
+  currency: z.string().length(3).default('ARS'),
   type: TransactionTypeSchema,
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD'),
   description: z.string().min(1).max(255).nullable().optional(),
@@ -56,7 +56,7 @@ export const ImportTransactionsSchema = z.object({
 /** Vision API response from Claude for receipt OCR */
 export const ReceiptOcrSchema = z.object({
   amount: z.number().positive(),
-  currency: z.string().length(3).default('GEL'),
+  currency: z.string().length(3).default('ARS'),
   date: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
