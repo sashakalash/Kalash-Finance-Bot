@@ -5,16 +5,6 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
-/** Format a number as currency. Default: GEL */
-export function formatCurrency(amount: number, currency = 'GEL'): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
-
 /** Format ISO date string to "Jan 31, 2026" */
 export function formatDate(dateStr: string): string {
   const d = new Date(dateStr);

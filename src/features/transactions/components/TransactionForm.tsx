@@ -33,7 +33,6 @@ export function TransactionForm({
     date: transaction?.date ?? new Date().toISOString().split('T')[0],
     description: transaction?.description ?? '',
     category_id: transaction?.category_id ?? '',
-    currency: transaction?.currency ?? 'GEL',
   });
 
   function set<K extends keyof typeof form>(field: K, value: (typeof form)[K]): void {
@@ -55,7 +54,6 @@ export function TransactionForm({
         date: form.date,
         description: form.description || null,
         category_id: form.category_id || null,
-        currency: form.currency,
       };
       if (isEdit && transaction) {
         await updateTransaction({ id: transaction.id, ...payload });

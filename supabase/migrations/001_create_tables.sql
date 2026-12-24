@@ -35,7 +35,6 @@ CREATE TABLE transactions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   amount NUMERIC(12, 2) NOT NULL,
-  currency TEXT NOT NULL DEFAULT 'GEL',
   type TEXT NOT NULL CHECK (type IN ('expense', 'income')),
   date DATE NOT NULL,
   description TEXT,

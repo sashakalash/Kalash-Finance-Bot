@@ -2,7 +2,6 @@
 
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatCurrency } from '@/lib/utils';
 import type { CategorySpend } from '@/types';
 
 export interface SpendingByCategoryChartProps {
@@ -12,7 +11,6 @@ export interface SpendingByCategoryChartProps {
 
 export function SpendingByCategoryChart({
   data,
-  currency = 'GEL',
 }: SpendingByCategoryChartProps): React.ReactElement {
   if (data.length === 0) {
     return (
@@ -51,7 +49,7 @@ export function SpendingByCategoryChart({
               ))}
             </Pie>
             <Tooltip
-              formatter={(value) => formatCurrency(Number(value ?? 0), currency)}
+              formatter={(value) => `${value}`}
               contentStyle={{ borderRadius: '8px', fontSize: '12px' }}
             />
             <Legend

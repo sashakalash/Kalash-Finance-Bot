@@ -18,16 +18,9 @@ async function hashTransaction(
   userId: string,
   date: string,
   amount: number,
-  currency: string,
   description: string,
 ): Promise<string> {
-  const normalized = [
-    userId,
-    date,
-    amount.toFixed(2),
-    currency.toUpperCase(),
-    description.toLowerCase().trim(),
-  ].join('|');
+  const normalized = [userId, date, amount.toFixed(2), description.toLowerCase().trim()].join('|');
   const encoder = new TextEncoder();
   const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(normalized));
   return Array.from(new Uint8Array(hashBuffer))
@@ -333,19 +326,12 @@ export async function handleUpdate(
         categoryId = cat?.id ?? null;
       }
 
-      const hash = await hashTransaction(
-        householdId,
-        date,
-        receipt.amount,
-        receipt.currency,
-        description,
-      );
+      const hash = await hashTransaction(householdId, date, receipt.amount, description);
 
       const { error } = await supabase.from('transactions').insert({
         household_id: householdId,
         user_id: userId,
         amount: receipt.amount,
-        currency: receipt.currency,
         type: 'expense',
         date,
         description,
@@ -364,7 +350,7 @@ export async function handleUpdate(
       await sendMessage(
         token,
         chatId,
-        `✅ Added: <b>${receipt.amount} ${receipt.currency}</b> — ${description}${catLabel}\n<i>${date}</i>`,
+        `✅ Added: <b>${receipt.amount}</b> — ${description}${catLabel}\n<i>${date}</i>`,
       );
     } catch (err) {
       const msg2 = err instanceof Error ? err.message : 'Unknown error';
@@ -398,13 +384,12 @@ export async function handleUpdate(
     const categoryName = botState.category_name ?? null;
     const date = new Date().toISOString().split('T')[0];
 
-    const hash = await hashTransaction(householdId, date, amount, 'GEL', description);
+    const hash = await hashTransaction(householdId, date, amount, description);
 
     const { error } = await supabase.from('transactions').insert({
       household_id: householdId,
       user_id: userId,
       amount,
-      currency: 'GEL',
       type,
       date,
       description,
@@ -433,7 +418,7 @@ export async function handleUpdate(
     await sendMessage(
       token,
       chatId,
-      `${icon} <b>${amount} GEL</b> — ${description}${catLabel}\n\nUse /new for another entry.`,
+      `${icon} <b>${amount} ARS</b> — ${description}${catLabel}\n\nUse /new for another entry.`,
     );
     return;
   }

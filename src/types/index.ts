@@ -34,7 +34,6 @@ export interface Transaction {
   household_id: string;
   user_id: string;
   amount: number;
-  currency: string;
   type: TransactionType;
   date: string;
   description: string | null;
@@ -73,7 +72,6 @@ export interface TelegramLink {
 /** Normalized row produced by any bank adapter before DB insert */
 export interface RawTransaction {
   amount: number;
-  currency: string;
   type: TransactionType;
   date: string; // YYYY-MM-DD
   description: string;
@@ -94,7 +92,6 @@ export interface DashboardStats {
   avgDailySpend: number;
   transactionCount: number;
   topCategory: string | null;
-  currency: string;
 }
 
 export interface CategorySpend {

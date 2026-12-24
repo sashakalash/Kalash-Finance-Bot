@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 import type { Transaction } from '@/types';
 
 export interface RecentTransactionsProps {
@@ -54,7 +54,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps): R
                       }
                     >
                       {tx.type === 'expense' ? '-' : '+'}
-                      {formatCurrency(tx.amount, tx.currency)}
+                      {tx.amount}
                     </span>
                   </div>
                 </li>

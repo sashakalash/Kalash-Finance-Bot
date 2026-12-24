@@ -11,18 +11,13 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatCurrency } from '@/lib/utils';
 import type { MonthlyTrend } from '@/types';
 
 export interface MonthlyTrendsChartProps {
   data: MonthlyTrend[];
-  currency?: string;
 }
 
-export function MonthlyTrendsChart({
-  data,
-  currency = 'GEL',
-}: MonthlyTrendsChartProps): React.ReactElement {
+export function MonthlyTrendsChart({ data }: MonthlyTrendsChartProps): React.ReactElement {
   if (data.length === 0) {
     return (
       <Card>
@@ -51,7 +46,7 @@ export function MonthlyTrendsChart({
               tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`}
             />
             <Tooltip
-              formatter={(value) => formatCurrency(Number(value ?? 0), currency)}
+              formatter={(value) => value}
               contentStyle={{ borderRadius: '8px', fontSize: '12px' }}
             />
             <Legend iconSize={8} formatter={(v) => <span style={{ fontSize: '12px' }}>{v}</span>} />

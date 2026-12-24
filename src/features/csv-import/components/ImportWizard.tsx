@@ -138,7 +138,6 @@ export function ImportWizard({ householdId, categories }: ImportWizardProps): Re
         bank_format: 'bog',
         transactions: selected.map((r) => ({
           amount: r.amount,
-          currency: r.currency,
           type: r.type,
           date: r.date,
           description: r.description,

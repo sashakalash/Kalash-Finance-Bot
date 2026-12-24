@@ -5,7 +5,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { TransactionCategoryCell } from './TransactionCategoryCell';
 import { DeleteTransactionButton } from './DeleteTransactionButton';
 import { fetchTransactionsPage } from '../actions';
-import { cn, formatCurrency, formatDate } from '@/lib/utils';
+import { cn, formatDate } from '@/lib/utils';
 import type { Category, Transaction } from '@/types';
 
 const PAGE_SIZE = 20;
@@ -242,7 +242,7 @@ export function TransactionsVirtualTable({
                             className={`text-[12px] md:text-[15px] leading-tight font-medium ${tx.type === 'expense' ? 'text-red-500' : 'text-green-500'}`}
                           >
                             {tx.type === 'expense' ? '-' : '+'}
-                            {formatCurrency(tx.amount, tx.currency)}
+                            {tx.amount}
                           </span>
                         </div>
                       </div>
@@ -260,7 +260,7 @@ export function TransactionsVirtualTable({
                       <div className="hidden md:flex items-center justify-end px-3 font-medium tabular-nums text-xs lg:text-sm">
                         <span className={tx.type === 'expense' ? 'text-red-500' : 'text-green-500'}>
                           {tx.type === 'expense' ? '-' : '+'}
-                          {formatCurrency(tx.amount, tx.currency)}
+                          {tx.amount}
                         </span>
                       </div>
 

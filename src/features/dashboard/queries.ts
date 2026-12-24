@@ -44,7 +44,6 @@ export async function fetchDashboardStats(
     avgDailySpend: totalSpent / days,
     transactionCount: expenseCount,
     topCategory: null,
-    currency: 'GEL',
   };
 }
 

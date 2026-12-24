@@ -1,6 +1,5 @@
 import { TrendingDown, TrendingUp, Activity } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatCurrency } from '@/lib/utils';
 import type { DashboardStats } from '@/types';
 
 export interface StatsGridProps {
@@ -11,19 +10,19 @@ export function StatsGrid({ stats }: StatsGridProps): React.ReactElement {
   const items = [
     {
       label: 'Total spent',
-      value: formatCurrency(stats.totalSpent, stats.currency),
+      value: stats.totalSpent,
       icon: TrendingDown,
       color: 'text-red-500',
     },
     {
       label: 'Total income',
-      value: formatCurrency(stats.totalIncome, stats.currency),
+      value: stats.totalIncome,
       icon: TrendingUp,
       color: 'text-green-500',
     },
     {
       label: 'Avg daily spend',
-      value: formatCurrency(stats.avgDailySpend, stats.currency),
+      value: stats.avgDailySpend,
       icon: Activity,
       color: 'text-blue-500',
     },
@@ -40,7 +39,9 @@ export function StatsGrid({ stats }: StatsGridProps): React.ReactElement {
               <StatIcon size={16} className={color} />
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold">{value}</p>
+              <p className="text-2xl font-bold">
+                {Math.round((value + Number.EPSILON) * 100) / 100}
+              </p>
             </CardContent>
           </Card>
         );

@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 import type { Category, PreviewTransaction } from '@/types';
 
 interface ImportPreviewTableProps {
@@ -132,7 +132,7 @@ export function ImportPreviewTable({
                   }`}
                 >
                   {row.type === 'expense' ? '-' : '+'}
-                  {formatCurrency(row.amount, row.currency)}
+                  {row.amount}
                 </td>
                 <td className="px-2 py-2 text-center">
                   {row.isDuplicate && (

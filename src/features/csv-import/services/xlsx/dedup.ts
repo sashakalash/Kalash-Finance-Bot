@@ -10,7 +10,6 @@ export async function generateHash(householdId: string, tx: RawTransaction): Pro
     householdId,
     tx.date,
     tx.amount.toFixed(2),
-    tx.currency.toUpperCase(),
     tx.type,
     tx.description.toLowerCase().trim(),
     (tx.rawDetails ?? '').trim(),
